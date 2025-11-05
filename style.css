@@ -1,0 +1,243 @@
+/* NEW: Import Poppins font with multiple weights for better typography */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* NEW: Define all our colors and styles as variables for easy changes */
+:root {
+  --primary-color: #6c63ff;
+  --primary-hover: #3f3bff;
+  --text-dark: #1b1b1d;
+  --text-light: #555;
+  --text-white: #ffffff;
+  --bg-color: #f4f7f6;
+  /* MODIFIED: A very light grey is softer than pure white */
+  --container-bg: #ffffff;
+  --border-color: #ddd;
+  --border-focus: #6c63ff;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --success-color: #28a745;
+  --error-color: #dc3545;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+}
+
+/* NEW: A global reset for more intuitive layout */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  /* MODIFIED: Use variable */
+  color: var(--text-dark);
+  /* MODIFIED: Use variable */
+  font-family: 'Poppins', sans-serif;
+  /* MODIFIED: Removed margin/padding/flex, as it's better on a wrapper */
+  display: flex;
+  /* Kept flex properties */
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.form-container {
+  width: 90%;
+  max-width: 700px;
+  background: var(--container-bg);
+  /* MODIFIED: Use variable */
+  padding: 2.5rem 3rem;
+  /* MODIFIED: Increased padding */
+  border-radius: var(--radius-md);
+  /* MODIFIED: Use variable */
+  box-shadow: 0 10px 30px var(--shadow-color);
+  /* MODIFIED: Softer, more modern shadow */
+  margin: 4rem 0;
+}
+
+h1 {
+  text-align: center;
+  color: var(--text-dark);
+  /* MODIFIED: Use variable */
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  /* NEW: Use a heavier weight for the main title */
+}
+
+/* MODIFIED: Renamed to .subtitle for clarity */
+.subtitle {
+  text-align: center;
+  color: var(--text-light);
+  /* MODIFIED: Use variable */
+  margin-bottom: 2.5rem;
+  /* MODIFIED: More space */
+  font-size: 1rem;
+  /* MODIFIED */
+  font-weight: 300;
+  /* NEW: Use a light weight for the subtitle */
+}
+
+/* NEW: This is the wrapper for each label/input pair */
+.form-group {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  /* MODIFIED: Bolder label */
+  margin-bottom: 0.5rem;
+  /* MODIFIED: More space */
+  /* MODIFIED: Removed margin-top, now handled by .form-group */
+  color: var(--text-light);
+  /* NEW: Softer color for the label */
+  transition: all 0.3s ease;
+  /* NEW: For focus effect */
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 1rem;
+  /* MODIFIED: Increased padding */
+  border: 1px solid var(--border-color);
+  /* MODIFIED: Use variable */
+  border-radius: var(--radius-sm);
+  /* MODIFIED: Use variable */
+  background: var(--container-bg);
+  /* MODIFIED: Cleaner white background */
+  color: var(--text-dark);
+  /* MODIFIED: Use variable */
+  font-size: 0.95rem;
+  font-family: 'Poppins', sans-serif;
+  /* NEW: Ensure form elements use the font */
+  resize: vertical;
+  transition: all 0.3s ease;
+  /* NEW: For focus effect */
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--border-focus);
+  /* MODIFIED: Use variable */
+  outline: none;
+  /* NEW: Add a subtle shadow on focus for a "pop" effect */
+  box-shadow: 0 0 0 3px hsla(242, 100%, 70%, 0.3);
+}
+
+/* NEW: This is the advanced selector! When the input/textarea *inside*
+   .form-group is focused, we change the color of the label. */
+.form-group:focus-within label {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+button {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  /* MODIFIED: Use variables */
+  color: var(--text-white);
+  /* MODIFIED: Use variable */
+  border: none;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  /* MODIFIED: Use variable */
+  margin-top: 2rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  /* NEW */
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
+  /* MODIFIED: Use variables */
+  /* NEW: Add a "lift" effect on hover */
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* * STYLES FOR THANKYOU.HTML
+ */
+
+/* NEW: Style the headings on the thank you page */
+.form-container h2 {
+  font-weight: 600;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 2rem;
+}
+
+.form-container h3 {
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* NEW: Style the lists for a much cleaner look */
+.form-container ul {
+  list-style-type: none;
+  /* Remove default bullets */
+  padding-left: 0;
+}
+
+.form-container li {
+  position: relative;
+  padding-left: 2rem;
+  /* Make space for our custom "bullet" */
+  margin-bottom: 0.75rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* NEW: Create a custom checkmark bullet */
+.form-container li::before {
+  content: '✅';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0.9rem;
+}
+
+/* MODIFIED: Renamed from .ty for clarity */
+.final-message {
+  margin-top: 2.5rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+  padding-top: 2rem;
+}
+
+/*
+ * STYLES FOR JAVASCRIPT FEEDBACK
+ */
+
+/* NEW: Base style for the status message */
+#statusMessage {
+  width: 100%;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-weight: 500;
+  display: none;
+  /* Hidden by default */
+}
+
+/* NEW: Style for a success message */
+#statusMessage.success {
+  background-color: #e9f7ec;
+  color: var(--success-color);
+  display: block;
+}
+
+/* NEW: Style for an error message */
+#statusMessage.error {
+  background-color: #fbebee;
+  color: var(--error-color);
+  display: block;
+}
